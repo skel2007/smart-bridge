@@ -153,6 +153,10 @@ export YANDEX_OAUTH_CLIENT_SECRET=your-oauth-client-secret
 curl -i "${SERVICE_URL}/health"
 ```
 
+`/health` is a cheap local process check and returns `204 No Content` without calling Tuya. It does not validate upstream credentials, IoT Core subscription status, or device access. For Tuya expiry checks, renewal reminders, and direct CLI smoke commands, follow the [Tuya renewal runbook](../integrations/tuya.md#iot-core-trial-expiry-and-renewal).
+
+The authenticated discovery and device query checks below exercise Tuya upstream access. Inspect their response bodies as well as HTTP status codes: device errors can be returned in a successful HTTP response. The wrong-bearer and OAuth checks test Yandex authorization separately.
+
 ```sh
 curl -i \
   -H "X-Request-Id: smoke-wrong-bearer" \
